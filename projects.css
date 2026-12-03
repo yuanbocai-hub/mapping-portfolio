@@ -76,3 +76,14 @@
 
 .liulan-map-views { margin-bottom: 24px; }
 .liulan-map-views .view-controls { margin-bottom: 12px; }
+
+.liulan-interactive-preview {
+  max-width: 880px;
+  margin: 0 0 24px;
+}
+.liulan-interactive-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.liulan-interactive-preview a:focus-visible { outline-offset: 4px; }
