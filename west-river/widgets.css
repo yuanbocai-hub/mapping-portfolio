@@ -1,0 +1,36 @@
+.wr-data {--wd-ink:#102f36;--wd-teal:#08766d;--wd-russet:#a35729;--wd-fade:#e3ece8;--wd-muted:#425d60;color:var(--wd-ink);font:normal 15px/1.42 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:0;width:100%;min-width:0;text-transform:none}
+.wr-data * {box-sizing:border-box}
+.wr-data .wd-choice {display:flex;gap:.35rem;flex-wrap:wrap;align-items:center;justify-content:flex-start;margin:0 0 1.1em}
+.wr-data .wd-choice button {appearance:none;display:inline-flex;align-items:center;justify-content:center;width:auto;border:1px solid #a4bfba;border-radius:3px;color:#165451;background:transparent;min-height:39px;cursor:pointer;margin:0;padding:.48em .86em;letter-spacing:0;font:600 .92em/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-transform:none;box-shadow:none}
+.wr-data .wd-choice button:hover {background:#deece7}
+.wr-data .wd-choice button[aria-pressed=true] {background:#105c57;color:#fff;border-color:#105c57}
+.wr-data :is(button,input,svg):focus-visible {outline:3px solid #ae6226;outline-offset:3px}
+.wr-data .wd-range {display:flex;align-items:center;justify-content:space-between;gap:.5em 1.5em;flex-wrap:wrap}
+.wr-data .wd-range label {font-weight:600;color:var(--wd-ink)}
+.wr-data .wd-range output {color:var(--wd-teal);font-weight:700;font-size:1.12em;white-space:nowrap}
+.wr-data .wd-range input {display:block;min-width:120px;max-width:340px;flex:1 1 160px;width:100%;height:35px;accent-color:var(--wd-teal);cursor:pointer;margin:0}
+.wr-data .wd-grid {display:grid;align-items:center;gap:.6em .8em;text-align:left}
+#coverage.wr-data .wd-grid {grid-template-columns:max-content minmax(0,1fr) 4.2em;margin-top:1.25em}
+.wr-data .wd-track {position:relative;display:block;height:1.02em;background:var(--wd-fade)}
+.wr-data .wd-track > span {display:block;height:100%;background:var(--wd-teal)}
+.wr-data .wd-track.wd-alt > span {background:var(--wd-russet)}
+.wr-data .wd-end {text-align:right;font-weight:650}
+#calendar.wr-data table {display:table;table-layout:fixed;width:100%;border-collapse:collapse;margin:0;line-height:1.35;font-size:.97em;background:none;color:inherit}
+#calendar.wr-data :is(th,td) {padding:.56em .12em;text-align:center;font:inherit;line-height:inherit;vertical-align:middle;border:0;border-bottom:1px solid #cadbd8;white-space:normal;background:transparent;color:inherit;letter-spacing:0;text-transform:none}
+#calendar.wr-data th {font-weight:600}
+#calendar.wr-data tr {background:transparent}
+#calendar.wr-data th:first-child {width:13%;text-align:left}
+#calendar.wr-data td.wd-first {background:#d6eee6;color:#06554d;font-weight:750}
+@media (max-width:760px) {
+ .wr-data {font-size:14px}
+ .wr-data .wd-range {gap:.28em .7em}
+ .wr-data .wd-range input {order:3;flex-basis:100%;max-width:none}
+}
+@media (max-width:520px) {
+ #calendar.wr-data table {font-size:clamp(11px,3.2vw,14px)}
+ #calendar.wr-data .wd-choice button {font-size:.9em;padding:.45em .57em}
+ #calendar.wr-data th:first-child {width:12.5%}
+ #calendar.wr-data th.wd-long {font-size:.88em;overflow-wrap:anywhere}
+ #coverage.wr-data .wd-grid {grid-template-columns:max-content minmax(0,1fr) 3.4em;gap:.6em .45em}
+}
+@media print { .wr-data .wd-choice button:not([aria-pressed=true]),.wr-data .wd-range input {display:none} .wr-data {break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact} }

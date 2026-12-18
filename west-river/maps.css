@@ -1,0 +1,62 @@
+/* River maps use matching image and SVG extents. Photo insets keep their native aspect ratios. */
+.river-scene{position:relative;isolation:isolate;min-width:0}
+.river-scene .river-relief{display:block;width:100%;height:auto}
+.river-scene>svg,.river-scene::before{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.river-scene>svg{z-index:2;overflow:visible;fill:#fffaf0;font:600 22px var(--ui)}
+.river-scene::before{content:"";background:linear-gradient(180deg,#09252c54,transparent 25%,transparent 70%,#09252c99)}
+.river-scene text{paint-order:stroke;stroke:#102e35;stroke-width:4px;stroke-linejoin:round}
+.river-scene .water-name{font:italic 21px var(--serif);fill:#c3ebe9;letter-spacing:.03em}
+.river-scene .leader,.river-scene .dam-leader{fill:none;stroke:#efdbaf;stroke-width:1.5;stroke-linejoin:round}
+.river-scene .dam-leader{stroke:#ffd17e;stroke-width:2}
+.river-scene .map-stop{fill:#ffcc73;stroke:#15353a;stroke-width:2}
+.river-scene .map-station{fill:#0c2a31;stroke:#fffdf3;stroke-width:2.5}
+.river-scene .site-photo{display:block;position:absolute;z-index:3;border:2px solid #f0e9d8;background:#0c2a31;box-shadow:0 5px 20px #05191c66;cursor:zoom-in;padding:0}
+.river-scene .site-photo img{display:block;position:static;width:100%;height:auto}
+.river-scene .site-photo::after{content:"↗";position:absolute;bottom:0;right:0;width:1.7em;line-height:1.7;text-align:center;font-family:var(--ui);font-size:clamp(12px,1.1vw,18px);color:#fff;background:#09252cb0}
+.river-scene .site-photo:is(:hover,:focus-visible){border-color:#ffcc73;box-shadow:0 7px 23px #05191cb3}
+.river-scene .site-photo:is(:hover,:focus-visible)::after{background:#0d4b4f}
+#upstream.interlude{gap:2%;padding:clamp(80px,7vw,148px) 0 clamp(36px,4vw,90px) 5vw}
+#upstream .shiftcopy{width:31%;flex-shrink:0}
+#upstream .xun-visual{width:67%}
+.xun-visual::before{background:linear-gradient(90deg,var(--depth),transparent 14%,transparent 94%,var(--depth)),linear-gradient(var(--depth),transparent 17%,transparent 83%,var(--depth))}
+.xun-visual .loc-name{font-size:31px}
+.xun-visual .loc-year{fill:#ffda9a;font-size:17px;text-transform:uppercase;letter-spacing:.12em}
+.xun-visual .water-name{font-size:25px}
+.xun-visual .tributary{fill:#ecfff9;font-size:1.14em;font-weight:600}
+.xun-visual .site-photo{width:34.5%;left:42.3%;top:-5.5%}
+.dam-landscape{overflow:hidden;isolation:isolate;position:relative;background:#0b343d;margin:clamp(22px,3vw,50px) auto clamp(32px,4vw,65px);max-width:min(100%,161svh)}
+.dam-visual{width:100%;transform-origin:48.05% 57.97%;transform:scale(var(--dam-scale,1))}
+.dam-visual .site-photo{width:30.5%;left:67%;top:5%}
+.dam-visual .dam-label{fill:#ffd28c;font-size:25px}
+.dam-visual .map-key{font:500 15px var(--ui);fill:#eff5ee}
+.dam-visual .small-only{display:none}
+@media(max-width:850px),(max-aspect-ratio:4/5){
+ #upstream.interlude{display:block;padding:54px 0 22px}
+ #upstream .shiftcopy{width:86%;margin:auto}
+ #upstream .xun-visual{width:100%;margin:calc(3vw + 34px) auto 0}
+ .dam-landscape{max-width:100%}
+}
+@media(max-width:710px){
+ .dam-visual{width:124.5%}
+ .dam-visual .site-photo{left:57%;width:20.5%;top:1.8%}
+ .dam-visual .small-only{display:block}
+ .dam-visual .loc-name,.dam-visual .dam-label{font-size:26px}
+ .dam-visual .water-name{font-size:24px}
+ .dam-visual .map-key{font-size:19px}
+ .dam-visual .leader{stroke-width:2}
+ .river-scene .site-photo{border-width:1px}
+ .xun-visual .loc-name{font-size:36px}
+ .xun-visual .loc-year{font-size:21px;letter-spacing:.06em}
+ .xun-visual .water-name{font-size:29px}
+}
+@media(max-width:510px){
+ .dam-landscape{width:100vw;max-width:none;margin-inline:calc(50% - 50vw)}
+ #upstream .xun-visual{margin-top:calc(4vw + 24px)}
+}
+@media print,(prefers-reduced-motion:reduce){.dam-visual{transform:none}}
+@media print{
+ .dam-landscape,#upstream{break-inside:avoid;print-color-adjust:exact}
+ #upstream .xun-visual{width:94%;margin:12% auto 0}
+ #upstream .shiftcopy{width:100%}
+ .river-scene .site-photo::after{display:none}
+}
