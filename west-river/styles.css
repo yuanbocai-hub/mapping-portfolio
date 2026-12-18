@@ -290,3 +290,24 @@ h3{font-size:clamp(28px,2.42vw,44px);line-height:1.13;letter-spacing:-.032em;mar
 .operations li p{font:400 clamp(17px,1.36vw,21px)/1.55 var(--serif)}
 .operations strong,.operations .ref{color:var(--amber)}
 @media print{.operations :is(h3,h4,p,strong,.ref),.operations li{color:var(--ink)}.operations li{break-inside:avoid}}
+
+/* Give the wide heat map and hydrograph a full row above the two readings. */
+@media screen {
+ :is(#species,#year){width:97%;max-width:2120px}
+ :is(#species,#year) .spread{display:block}
+ :is(#species,#year) .stage{position:static;min-height:0;padding:0}
+ :is(#species,#year) .stage figure{width:100%;max-width:calc((100svh - var(--bar) - 52px) * var(--aspect) + 2px);padding:0;margin:0 auto}
+ :is(#species,#year) .copy{max-width:1330px;margin:auto;padding:0 2.4vw}
+ :is(#species,#year) .step{min-height:0;justify-content:flex-start;padding:clamp(26px,3vw,48px) 0}
+ :is(#species,#year) .heading{margin-inline:2.4vw}
+}
+@media screen and (min-width:851px){
+ :is(#species,#year) .copy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,5vw,90px)}
+ :is(#species,#year) .step+.step{border:0}
+ :is(#species,#year) h3{font-size:clamp(26px,2.1vw,37px)}
+}
+@media screen and (max-width:850px){
+ :is(#species,#year){width:99%}
+ :is(#species,#year) .stage figure{max-width:none}
+ :is(#species,#year) .copy{padding-inline:5vw}
+}
