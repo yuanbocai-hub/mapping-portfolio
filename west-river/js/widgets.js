@@ -32,7 +32,7 @@ function startWidgets(){
    const kept=size.filter(x=>Math.abs(x[0])<=width);
    const label=width?'±'+width+(width===1?' day':' days'):'Crest day';
    coverage.querySelector('output').textContent=label;r.setAttribute('aria-valuetext',label);
-   coverage.querySelector('.wd-grid').innerHTML='<span>'+kept.length+' of '+size.length+' batches</span>'+bar(100*kept.length/size.length)+'<span>Recorded fry</span>'+bar(100*kept.reduce((a,b)=>a+b[1],0)/total,true);
+   coverage.querySelector('.wd-grid').innerHTML='<span>'+kept.length+' of '+size.length+' batches</span>'+bar(100*kept.length/size.length)+'<span>Estimated fry abundance</span>'+bar(100*kept.reduce((a,b)=>a+b[1],0)/total,true);
   }
   r.addEventListener('input',draw);draw();
  }
@@ -42,7 +42,7 @@ function startWidgets(){
   calendar.innerHTML='<div class="wd-dates" aria-live="polite"></div>';
   function fmt(md){return Number(md.slice(3))+'&nbsp;'+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][Number(md.slice(0,2))-1]}
   choices(calendar,'Definition of the first record',['First confirmed','First readable'],0,i=>{
-   const header='<table aria-label="'+(i?'First readable quantity':'First confirmed presence')+' by year"><thead><tr><th scope="col">Year</th>'+names.map(name=>'<th scope="col"'+(name.length>12?' class="wd-long"':'')+'>'+name+'</th>').join('')+'</tr></thead><tbody>';
+   const header='<table aria-label="'+(i?'First readable estimate':'First confirmed presence')+' by year"><thead><tr><th scope="col">Year</th>'+names.map(name=>'<th scope="col"'+(name.length>12?' class="wd-long"':'')+'>'+name+'</th>').join('')+'</tr></thead><tbody>';
    calendar.querySelector('.wd-dates').innerHTML=header+years.map(y=>{
     const dates=names.map(n=>d.first.find(v=>v[0]===n && v[1]===y)[2+i]);
     const first=[...dates].sort()[0];
