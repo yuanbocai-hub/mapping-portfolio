@@ -293,18 +293,18 @@ h3{font-size:clamp(28px,2.42vw,44px);line-height:1.13;letter-spacing:-.032em;mar
 
 /* Let the wider plots use the page margins while keeping the narrative on the left. */
 @media screen and (min-width:851px) and (min-aspect-ratio:4/5){
- :is(#crest,#species,#year){width:98%;max-width:2170px}
- :is(#crest,#species,#year) .spread{grid-template-columns:clamp(285px,26.5vw,520px) minmax(0,1fr);column-gap:clamp(14px,1.45vw,32px)}
- :is(#crest,#species,#year) .copy{padding-left:clamp(5px,.65vw,16px)}
- :is(#crest,#species,#year) .step{font-size:clamp(16px,1.2vw,21px);line-height:1.53}
- :is(#crest,#species,#year) .stage figure{padding:0;border:0;width:min(100%,calc((100svh - var(--bar) - 48px) * var(--aspect)))}
- :is(#crest,#species,#year) .platebar{padding:0 5px}
+ :is(#crest,#species,#year,#gauges,#models){width:98%;max-width:2170px}
+ :is(#crest,#species,#year,#gauges,#models) .spread{grid-template-columns:clamp(285px,26.5vw,520px) minmax(0,1fr);column-gap:clamp(14px,1.45vw,32px)}
+ :is(#crest,#species,#year,#gauges,#models) .copy{padding-left:clamp(5px,.65vw,16px)}
+ :is(#crest,#species,#year,#gauges,#models) .step{font-size:clamp(16px,1.2vw,21px);line-height:1.53}
+ :is(#crest,#species,#year,#gauges,#models) .stage figure{padding:0;border:0;width:min(100%,calc((100svh - var(--bar) - 48px) * var(--aspect)))}
+ :is(#crest,#species,#year,#gauges,#models) .platebar{padding:0 5px}
 }
 @media screen and (max-width:850px),screen and (max-aspect-ratio:4/5){
- :is(#crest,#species,#year){width:99%}
- :is(#crest,#species,#year) .stage figure{max-width:none;width:min(100%,calc(48svh * var(--aspect)));padding:0}
- :is(#crest,#species,#year) .copy{padding-inline:5vw}
- :is(#crest,#species,#year) .heading{margin-inline:3vw}
+ :is(#crest,#species,#year,#gauges,#models){width:99%}
+ :is(#crest,#species,#year,#gauges,#models) .stage figure{max-width:none;width:min(100%,calc(48svh * var(--aspect)));padding:0;border:0}
+ :is(#crest,#species,#year,#gauges,#models) .copy{padding-inline:5vw}
+ :is(#crest,#species,#year,#gauges,#models) .heading{margin-inline:3vw}
 }
 
 #spawn .fry-quote{margin:1.35em 0;padding:1em 1.25em;border-left:4px solid var(--green);background:#e1eee8;color:#095850}
