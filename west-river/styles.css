@@ -306,3 +306,10 @@ h3{font-size:clamp(28px,2.42vw,44px);line-height:1.13;letter-spacing:-.032em;mar
  :is(#crest,#species,#year) .copy{padding-inline:5vw}
  :is(#crest,#species,#year) .heading{margin-inline:3vw}
 }
+
+#spawn .fry-quote{margin:1.35em 0;padding:1em 1.25em;border-left:4px solid var(--green);background:#e1eee8;color:#095850}
+#spawn .fry-quote p{font:italic 1.06em/1.5 var(--serif)}
+#spawn .fry-quote footer{margin-top:1em;font:500 14px/1.5 var(--ui);color:var(--fade)}
+#spawn .flood-mechanisms :is(th,td){text-align:left;white-space:normal;vertical-align:top;line-height:1.5}
+#spawn .flood-mechanisms th:first-child{width:34%;position:static;box-shadow:none}
+#spawn .flood-mechanisms tbody th{color:#095850}
